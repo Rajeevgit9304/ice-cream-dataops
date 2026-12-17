@@ -1,33 +1,21 @@
 name: Deploy Toolkit
 
 on:
-
   push:
-
     branches:
-
       - main
-
     paths:
-
-      - ice-cream-dataops/**  # Make sure this matches default_organization_dir in cdf.toml
+      - 'ice-cream-dataops/**'
+      - '.github/workflows/deploy.yaml'
 
   workflow_dispatch:
-
     inputs:
-
       environment:
-
         description: Pick one
-
         required: false
-
         type: choice
-
         options:
-
           - test
-
           - prod
  
 jobs:
