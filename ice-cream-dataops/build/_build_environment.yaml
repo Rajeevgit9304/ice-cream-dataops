@@ -231,17 +231,17 @@ read_modules:
 - dir: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/ice_cream_api
   resource_directories:
   - functions
-  - auth
   - raw
-  - data_sets
-  - workflows
-  - transformations
-  - extraction_pipelines
   - data_models
+  - transformations
   - hosted_extractors
+  - workflows
+  - auth
+  - data_sets
+  - extraction_pipelines
 - dir: /workspaces/ice-cream-dataops/ice-cream-dataops/modules/bootcamp/use_cases/oee
   resource_directories:
+  - data_models
   - functions
   - auth
   - data_sets
-  - data_models
