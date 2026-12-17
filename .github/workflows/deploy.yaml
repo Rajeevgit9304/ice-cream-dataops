@@ -46,7 +46,7 @@ jobs:
 
       # Cognite Toolkit environment variables
 
-      CDF_PROJECT: cdf-bootcamp-23-${{ matrix.environment }} # change <n> to your project number!
+      CDF_PROJECT: cdf-bootcamp-26-${{ matrix.environment }} # change <n> to your project number!
  
       CDF_CLUSTER: westeurope-1
 
