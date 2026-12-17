@@ -23,10 +23,15 @@ def batcher(iterable, batch_size):
 
 def get_time_series_for_site(client: CogniteClient, site, space):
     this_site = site.lower()
+    print(f"DEBUG: Connected CDF project: {client.config.project}")
+    print(f"DEBUG: Looking for asset in space: {space}")
+    print(f"DEBUG: Looking for external ID: {this_site}")
     sub_tree_root = client.data_modeling.instances.retrieve_nodes(
         NodeId(space, this_site),
         node_cls=CogniteAsset
     )
+    print(f"DEBUG: Retrieved asset: {sub_tree_root}")
+
 
     if not sub_tree_root:
         print(
@@ -104,7 +109,15 @@ def process_site(client, lookback_minutes, site):
     source_space = "icapi_dm_space"
 
     timeseries = get_time_series_for_site(client, site, source_space)
-    asset_eids = list(set([item.external_id.split(sep=":")[0] for item in timeseries]))
+
+    if not timeseries:
+        print(f"WARNING: No matching time series found for {site}.")
+        return
+
+    asset_eids = list(set([
+        item.external_id.split(":")[0]
+        for item in timeseries
+]))
     instance_ids = [NodeId(space=source_space, external_id=ts.external_id) for ts in timeseries]
     all_latest_dps = client.time_series.data.retrieve_latest(instance_id=instance_ids)
 
