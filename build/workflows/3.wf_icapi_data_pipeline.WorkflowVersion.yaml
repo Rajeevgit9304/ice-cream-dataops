@@ -33,14 +33,15 @@ workflowDefinition:
     timeout: 3600
     onFailure: abortWorkflow
     dependsOn:
-    - externalId: oee_timeseries_task
-      type: function
-      parameters:
-        function:
-          externalId: oee_timeseries
-          data: {}
+    - externalId: contextualize_ts_assets_task
+  - externalId: oee_timeseries_task
+  type: function
+  parameters:
+    function:
+      externalId: oee_timeseries
+      data: {}
   retries: 3
   timeout: 3600
   onFailure: abortWorkflow
   dependsOn:
-    - externalId: icapi_datapoints_extractor_taskk
+    - externalId: icapi_datapoints_extractor_task
