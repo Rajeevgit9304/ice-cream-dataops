@@ -40,11 +40,11 @@ workflowDefinition:
         - externalId: contextualize_ts_assets_task
 
     - externalId: oee_timeseries_task
-      type: transformation
+      type: function
       parameters:
-        transformation:
+        function:
           externalId: oee_timeseries
-          concurrencyPolicy: fail
+          data: {}
       retries: 3
       timeout: 3600
       onFailure: abortWorkflow
